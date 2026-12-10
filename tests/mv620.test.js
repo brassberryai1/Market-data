@@ -26,12 +26,15 @@ check('the side-panel handle is a real control inside the viewport (6.20 intent,
   assert.ok(/\{ content: ''; position: absolute; inset: -12px !important; \}/.test(block), 'the finger target stays');
 });
 
-check('the handle fix is in the last stylesheet, so it wins over the theme kit', function () {
+check('the handle fix is the last word on the handle, so it wins over the theme kit', function () {
   var html = rd('index.html');
   var order = (html.match(/href="(css\/[^"]+)"/g) || []).map(function (h) { return h.replace(/^href="/, '').replace(/"$/, ''); });
   assert.ok(order.indexOf('css/kits-4-21.css') >= 0 && order.indexOf('css/layout-dial.css') >= 0);
   assert.ok(order.indexOf('css/layout-dial.css') > order.indexOf('css/kits-4-21.css'), 'layout-dial.css loads after the kit');
-  assert.strictEqual(order[order.length - 1], 'css/layout-dial.css', 'and it is the last sheet');
+  // 6.37 added css/kits-6-37.css after it. The fix still wins as long as no later sheet touches the handle.
+  order.slice(order.indexOf('css/layout-dial.css') + 1).forEach(function (f) {
+    assert.ok(!/side-panel|sp-tab/.test(rd(f)), f + ' loads after layout-dial.css and must not restyle the handle');
+  });
 });
 
 check('the footer counts Upstox as Upstox, and a Yahoo quote as Yahoo', function () {
