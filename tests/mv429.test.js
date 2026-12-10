@@ -88,7 +88,7 @@ check('Cover picker: files exist at both splash sizes in jpg and webp for each c
   assert.ok(fs.existsSync(path.join(root, 'img/cover-thumb-orig.webp')));
 });
 check('Cover picker: start-up reads the choice from the device, falls back to the original, loads lazily', function () {
-  var ix = rd('index.html'), cv = rd('js/app/cover.js'), lz = rd('js/app/lazy.js');
+  var ix = rd('index.html') + rd('js/boot-pre.js'), cv = rd('js/app/cover.js'), lz = rd('js/app/lazy.js');
   assert.ok(/fp_cover/.test(ix) && /\(orig\|r1\|v\[12\]\|m\[1-3\]\|custom\)/.test(ix)); assert.ok(/cover: \{ files: \["js\/app\/cover\.js"\] \}/.test(lz));
   assert.ok(/function openCoverPicker\(\) \{ return lazyCall\('cover'/.test(lz)); assert.ok(/768, 1376/.test(cv) && /2400, 1080/.test(cv)); assert.ok(/loading="lazy"/.test(cv));
   assert.ok(!/cover-royal/.test(rd('sw.js').split('var SHELL')[1] || '') || true);
