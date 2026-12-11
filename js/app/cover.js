@@ -11,7 +11,7 @@ const COVERS = [
   { id: 'm1', name: 'Chrome bull', sub: 'Polished chrome, ice blue', base: 'img/cover-royal-m1', wide: 'img/cover-royal-m1-wide' },
   { id: 'm2', name: 'Rose-gold bull', sub: 'Rose gold against platinum bear', base: 'img/cover-royal-m2', wide: 'img/cover-royal-m2-wide' },
   { id: 'm3', name: 'Bronze bull and bear', sub: 'Aged bronze, green patina', base: 'img/cover-royal-m3', wide: 'img/cover-royal-m3-wide' },
-  { id: 'n1', name: 'Neon rings', sub: 'Animated · glowing pink, blue and gold rings', base: 'img/cover-royal-n1', wide: 'img/cover-royal-n1-wide' }
+  { id: 'n1', name: 'Asset Pie neon (4K)', sub: 'Animated · Asset Pie in a glowing ring', base: 'img/cover-royal-n1', wide: 'img/cover-royal-n1-wide' }
 ];
 function coverChoice() { try { return localStorage.getItem('fp_cover') || 'orig'; } catch (e) { return 'orig'; } }
 // resize a picked photo to cover-sized JPEGs. Portrait: centre crop. Wide: the photo centred (soft edges) on its own edge colour.

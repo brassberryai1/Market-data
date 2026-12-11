@@ -13,7 +13,7 @@
     try { o.pd = localStorage.getItem('fp_cover_p'); o.wd = localStorage.getItem('fp_cover_w'); } catch (e) { }
     if (!o.pd || !o.wd) { o.id = 'orig'; o.p = 'img/cover-bull-bear-2'; o.w = 'img/cover-bull-bear-wide'; delete o.pd; delete o.wd; }
   }
-  if (id === 'n1') o.v = 'img/cover-neon-n1.mp4'; // 2026-12-11: animated neon-rings cover (looping video, picture as poster)
+  if (id === 'n1') o.v = 'img/cover-assetpie-4k.mp4'; // 2026-12-11: animated neon-rings cover (looping video, picture as poster)
   window.__cover = o;
   if (!o.pd) {
     var l = document.createElement('link');
