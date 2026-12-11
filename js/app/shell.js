@@ -85,8 +85,8 @@ var THEMES = [
   ['prismdark', 'Prism (dark)', true, '#1c1e25', ['#1c1e25', '#4fd1c5', '#b565d9']],
   ['meadowcoral', 'Meadow Coral (light)', false, '#f4efe9', ['#f4efe9', '#ef5b4c', '#2bd4a0']],
   ['dark', 'Dark', true, '#0d1017', ['#0d1017', '#6b8cff', '#a685ff']],
-  ['ocean', 'Ocean', false, '#eef7fb', ['#eef7fb', '#0077b6', '#00b4d8']],
-  ['forest', 'Forest', false, '#f1f7f2', ['#f1f7f2', '#2d6a4f', '#52b788']],
+  // 6.37 fix: the 2.x light 'ocean' and 'forest' entries were removed. Their ids are taken by the 3.16 kits Ocean Glass and Forest Leaf below,
+  // whose CSS (kits-3-16.css) is what those ids draw; themeInfo() returned the old light entry first, so the dark flag and status bar were wrong.
   ['rose', 'Rose', false, '#fdf2f6', ['#fdf2f6', '#d6336c', '#f06595']],
   ['lavender', 'Lavender', false, '#f5f3ff', ['#f5f3ff', '#6d28d9', '#a78bfa']],
   ['amoled', 'AMOLED black', true, '#000000', ['#000000', '#4d8bff', '#9b6bff']],
