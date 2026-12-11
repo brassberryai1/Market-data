@@ -17,6 +17,17 @@
       s[2].srcset = o.p + '.webp';
       img.src = o.p + '.jpg';
     }
+    // 2026-12-11: animated cover plays a short silent loop over its still picture (skipped when the phone asks for less motion or saves data)
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+    if (o.v && !calm) {
+      var v = document.createElement('video');
+      v.className = 'splash-cover'; v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.poster = o.p + '.jpg'; v.preload = 'auto'; v.src = o.v;
+      v.onerror = function () { v.remove(); img.style.display = ''; };
+      img.style.display = 'none'; pic.appendChild(v);
+      var p = v.play(); if (p && p.catch) p.catch(function () { });
+    }
   }
 
   try {

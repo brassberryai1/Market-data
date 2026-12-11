@@ -88,7 +88,7 @@
  * 4.04: import fix only (js/app/import.js).
  * 4.03: Delete all data moved into Privacy, backup & restore (no new files). */
 var VERSION = 'b2-web-v6.37';
-VERSION += '-fix2'; // 2026-12-11 hotfixes (theme ids, sign-in keep-device option): new cache name so phones fetch the changed files
+VERSION += '-fix3'; // 2026-12-11 hotfixes (theme ids, sign-in keep-device option): new cache name so phones fetch the changed files
 var SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css', 'css/themes2.css', 'css/kits-2-18.css', 'css/kits-3-15.css', 'css/kits-3-16.css', 'css/kits-4-02.css', 'css/ui3d.css', 'css/softglass.css', 'css/kits-4-21.css', 'css/kits-6-01.css', 'css/kits-6-10.css', 'css/kits-6-24.css', 'css/layout-dial.css', 'css/kits-6-37.css', 'js/app/alerts.js', 'js/health.js', 'js/app/plus.js', 'js/v5.js', 'js/app/v5.js', 'js/app/cover.js', 'img/cover-thumb-orig.webp', 'img/cover-thumb-v1.webp', 'img/cover-thumb-v2.webp', 'img/cover-thumb-r1.webp', 'img/cover-thumb-m1.webp', 'img/cover-thumb-m2.webp', 'img/cover-thumb-m3.webp', 'img/bg-thumb-1.webp', 'img/bg-thumb-2.webp', 'img/bg-thumb-3.webp', 'js/market.js', 'js/commodities.js', 'js/mflist.js', 'data/mf-schemes.json', 'data/mf-cats.json', 'js/barstore.js', 'js/mfrating.js', 'js/scans.js', 'js/app/scans.js',
@@ -135,6 +135,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin) return; // APIs and relays: network only
   // (2.9.0: Google sign-in / Drive / Gmail hosts are cross-origin too, so they are never cached or intercepted)
   if (/version\.json$/.test(url.pathname)) return;   // update check: always network
+  if (/\.(mp4|webm)$/.test(url.pathname)) return;   // 2026-12-11: video covers stream from the network (range requests can't be cached)
   if (req.mode === 'navigate') {
     // app shell for navigations (works offline); falls back to network for unknown pages
     e.respondWith(caches.match('index.html', { cacheName: VERSION, ignoreSearch: true }).then(r => { return r || fetch(req); }));

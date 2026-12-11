@@ -7,12 +7,13 @@
   try { id = localStorage.getItem('fp_cover') || 'orig'; } catch (e) { }
   var b = id === 'orig' ? 'img/cover-bull-bear-2' : 'img/cover-royal-' + id;
   var w = id === 'orig' ? 'img/cover-bull-bear-wide' : b + '-wide';
-  if (!/^(orig|r1|v[12]|m[1-3]|custom)$/.test(id)) { id = 'orig'; b = 'img/cover-bull-bear-2'; w = 'img/cover-bull-bear-wide'; }
+  if (!/^(orig|r1|v[12]|m[1-3]|custom)$/.test(id) && id !== 'n1') { id = 'orig'; b = 'img/cover-bull-bear-2'; w = 'img/cover-bull-bear-wide'; }
   var o = { id: id, p: b, w: w };
   if (id === 'custom') {
     try { o.pd = localStorage.getItem('fp_cover_p'); o.wd = localStorage.getItem('fp_cover_w'); } catch (e) { }
     if (!o.pd || !o.wd) { o.id = 'orig'; o.p = 'img/cover-bull-bear-2'; o.w = 'img/cover-bull-bear-wide'; delete o.pd; delete o.wd; }
   }
+  if (id === 'n1') o.v = 'img/cover-neon-n1.mp4'; // 2026-12-11: animated neon-rings cover (looping video, picture as poster)
   window.__cover = o;
   if (!o.pd) {
     var l = document.createElement('link');
